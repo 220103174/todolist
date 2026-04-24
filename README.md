@@ -1,66 +1,231 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# TodoList App
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi manajemen tugas dan catatan pribadi berbasis web yang dibangun menggunakan framework Laravel 11.
 
-## About Laravel
+## Identitas Mahasiswa
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+| Field | Keterangan |
+|-------|------------|
+| Nama | Andita Titi Sulanjari |
+| NIM | 220103174 |
+| Framework | Laravel 11 |
+| Bahasa | PHP, HTML, CSS, JavaScript |
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Deskripsi Proyek
 
-## Learning Laravel
+TodoList App adalah aplikasi web produktivitas pribadi yang membantu pengguna mengorganisasi aktivitas harian melalui dua fitur utama: manajemen tugas (Tasks) dan catatan (Notes). Antarmuka menggunakan desain pastel minimalis dengan warna berbeda per kategori agar pengguna mudah membedakan jenis aktivitas secara visual. Sistem autentikasi menggunakan Laravel Breeze sehingga data setiap pengguna aman dan terisolasi.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## Fitur Utama
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Dashboard
+- Menampilkan ringkasan total tugas, tugas selesai, dan tugas belum selesai
+- Preview 5 tugas terbaru dan 4 catatan terbaru
+- Navigasi cepat ke semua fitur
 
-## Laravel Sponsors
+### Manajemen Tugas (Tasks)
+- CRUD lengkap: tambah, lihat, edit, dan hapus tugas
+- 4 kategori tugas: Kerja, Sekolah, Pribadi, Ide — masing-masing dengan warna berbeda
+- 3 status tugas: Menunggu (`pending`), Proses (`in_progress`), Selesai (`completed`)
+- Toggle checkbox untuk mengubah status selesai/belum dengan satu klik
+- Filter berdasarkan kategori dan status
+- Tenggat waktu (`due_date`) untuk batas waktu penyelesaian
+- Progress bar visualisasi persentase tugas selesai
+- Kalender mini dengan highlight hari ini
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+### Manajemen Catatan (Notes)
+- CRUD lengkap: tambah, lihat, edit, dan hapus catatan
+- Catatan terikat per pengguna, hanya bisa diakses oleh pemiliknya
+- 4 kategori dengan warna kartu otomatis
+- Filter berdasarkan kategori
+- Tampilan grid kartu berwarna pastel
 
-### Premium Partners
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+### Autentikasi
+- Register dan login menggunakan Laravel Breeze
+- Proteksi halaman dengan middleware `auth`
+- Manajemen profil pengguna
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Struktur Database
 
-## Code of Conduct
+### Tabel `tasks`
+| Kolom | Tipe | Keterangan |
+|-------|------|------------|
+| id | bigint | Primary key |
+| title | varchar | Judul tugas |
+| description | text (nullable) | Deskripsi tugas |
+| category | varchar | work, school, personal, idea |
+| due_date | date (nullable) | Tenggat waktu |
+| status | varchar | pending, in_progress, completed |
+| created_at | timestamp | Waktu dibuat |
+| updated_at | timestamp | Waktu diperbarui |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Tabel `notes`
+| Kolom | Tipe | Keterangan |
+|-------|------|------------|
+| id | bigint | Primary key |
+| user_id | bigint (FK) | Relasi ke tabel users |
+| title | varchar | Judul catatan |
+| content | text | Isi catatan |
+| category | varchar (nullable) | work, school, personal, idea |
+| color | varchar | Warna kartu |
+| is_pinned | boolean | Status pin |
+| created_at | timestamp | Waktu dibuat |
+| updated_at | timestamp | Waktu diperbarui |
 
-## Security Vulnerabilities
+### Tabel `users`
+| Kolom | Tipe | Keterangan |
+|-------|------|------------|
+| id | bigint | Primary key |
+| name | varchar | Nama pengguna |
+| email | varchar | Email (unique) |
+| password | varchar | Password (hashed) |
+| created_at | timestamp | Waktu registrasi |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## License
+## Struktur Proyek
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```
+todolist/
+├── app/
+│   ├── Http/
+│   │   └── Controllers/
+│   │       ├── Controller.php          # Base controller
+│   │       ├── TaskController.php      # CRUD + toggle + filter tugas
+│   │       ├── NoteController.php      # CRUD + filter catatan (per user)
+│   │       ├── ProfileController.php   # Manajemen profil
+│   │       └── Auth/                   # Autentikasi (Breeze)
+│   └── Models/
+│       ├── Task.php                    # Model tugas
+│       ├── Note.php                    # Model catatan
+│       └── User.php                    # Model pengguna
+│
+├── database/
+│   └── migrations/
+│       ├── ..._create_users_table.php
+│       ├── ..._create_tasks_table.php
+│       ├── ..._create_notes_table.php
+│       ├── ..._add_due_date_to_tasks_table.php
+│       └── ..._add_category_to_tasks_table.php
+│
+├── resources/
+│   └── views/
+│       ├── dashboard.blade.php
+│       ├── tasks/
+│       │   ├── index.blade.php
+│       │   ├── create.blade.php
+│       │   └── edit.blade.php
+│       ├── notes/
+│       │   ├── index.blade.php
+│       │   ├── create.blade.php
+│       │   └── edit.blade.php
+│       ├── auth/
+│       ├── layouts/
+│       └── components/
+│
+└── routes/
+    └── web.php
+```
+
+---
+
+## Daftar Route
+
+| Method | URI | Controller | Fungsi |
+|--------|-----|------------|--------|
+| GET | /dashboard | Closure | Halaman dashboard |
+| GET | /tasks | TaskController@index | Daftar tugas |
+| GET | /tasks/create | TaskController@create | Form tambah tugas |
+| POST | /tasks | TaskController@store | Simpan tugas baru |
+| GET | /tasks/{id}/edit | TaskController@edit | Form edit tugas |
+| PUT | /tasks/{id} | TaskController@update | Update tugas |
+| DELETE | /tasks/{id} | TaskController@destroy | Hapus tugas |
+| PATCH | /tasks/{id}/toggle | TaskController@toggle | Toggle status selesai |
+| GET | /notes | NoteController@index | Daftar catatan |
+| GET | /notes/create | NoteController@create | Form tambah catatan |
+| POST | /notes | NoteController@store | Simpan catatan baru |
+| GET | /notes/{id}/edit | NoteController@edit | Form edit catatan |
+| PUT | /notes/{id} | NoteController@update | Update catatan |
+| DELETE | /notes/{id} | NoteController@destroy | Hapus catatan |
+
+---
+
+## Cara Instalasi
+
+### Persyaratan
+- PHP >= 8.2
+- Composer
+- MySQL
+- Node.js dan NPM
+
+### Langkah-langkah
+
+**1. Masuk ke folder project**
+```bash
+cd todolist
+```
+
+**2. Install dependensi PHP**
+```bash
+composer install
+```
+
+**3. Salin file environment**
+```bash
+cp .env.example .env
+```
+
+**4. Generate application key**
+```bash
+php artisan key:generate
+```
+
+**5. Konfigurasi database di file `.env`**
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=todolist
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+**6. Jalankan migrasi database**
+```bash
+php artisan migrate
+```
+
+**7. Install dependensi frontend**
+```bash
+npm install && npm run build
+```
+
+**8. Jalankan server**
+```bash
+php artisan serve
+```
+
+**9. Buka di browser**
+```
+http://127.0.0.1:8000
+```
+
+---
+
+## Teknologi yang Digunakan
+
+| Teknologi | Kegunaan |
+|-----------|----------|
+| Laravel 11 | Framework backend utama |
+| Laravel Breeze | Sistem autentikasi |
+| MySQL | Database |
+| Tailwind CSS | Styling antarmuka |
+| Alpine.js | Interaktivitas frontend |
+| Blade Templating | Template engine Laravel |
+| Plus Jakarta Sans | Font antarmuka |
