@@ -6,6 +6,7 @@ use App\Http\Controllers\TaskController;
 use App\Http\Controllers\NoteController;
 use App\Models\Task;
 use App\Models\Note;
+use App\Http\Controllers\CategoryController;
 use Illuminate\Support\Facades\Auth;
 
 /*
@@ -48,8 +49,9 @@ Route::middleware('auth')->group(function () {
     // Notes
     Route::resource('notes', NoteController::class);
 
-    // Journals
-    Route::resource('journals', JournalController::class);
+
+    //Categories
+    Route::resource('categories', CategoryController::class);
 });
 
 require __DIR__.'/auth.php';

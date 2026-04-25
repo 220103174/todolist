@@ -12,15 +12,14 @@ return new class extends Migration
      * @return void
      */
     public function up()
-    {
-        Schema::create('journals', function (Blueprint $table) {
-    $table->id();
-    $table->string('title');
-    $table->text('content');
-    $table->date('date');
-    $table->timestamps();
-});
-    }
+{
+    Schema::create('categories', function (Blueprint $table) {
+        $table->id();
+        $table->string('name');
+        $table->text('description')->nullable();
+        $table->timestamps();
+    });
+}
 
     /**
      * Reverse the migrations.
@@ -29,6 +28,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('journals');
+        Schema::dropIfExists('categories');
     }
 };
